@@ -1564,7 +1564,7 @@ body.apple-theme {
 }
 
 .cert-marquee-track-secondary {
-  animation: certScrollLTR 65s linear infinite;
+  animation: certScrollRTL 65s linear infinite;
 }
 
 .cert-marquee-viewport:hover .cert-marquee-track {
@@ -1585,6 +1585,15 @@ body.apple-theme {
   }
   100% {
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes certScrollRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
