@@ -258,7 +258,7 @@
   });
 
   /* ── 6. CERTIFICATE LIGHTBOX PREVIEW ── */
-  const certTrack = document.getElementById('certMarqueeTrack');
+  const certTracks = document.querySelectorAll('.cert-marquee-track');
   const certLightbox = document.getElementById('certLightbox');
   const certLightboxImg = document.getElementById('certLightboxImg');
   const certLightboxClose = document.getElementById('certLightboxClose');
@@ -269,15 +269,17 @@
     certLightbox.setAttribute('aria-hidden', 'true');
   }
 
-  if (certTrack && certLightbox && certLightboxImg) {
-    certTrack.addEventListener('click', (e) => {
-      const tile = e.target.closest('.cert-tile');
-      if (!tile) return;
-      const src = tile.getAttribute('data-cert-src');
-      if (!src) return;
-      certLightboxImg.src = src;
-      certLightbox.classList.add('open');
-      certLightbox.setAttribute('aria-hidden', 'false');
+  if (certTracks.length && certLightbox && certLightboxImg) {
+    certTracks.forEach(track => {
+      track.addEventListener('click', (e) => {
+        const tile = e.target.closest('.cert-tile');
+        if (!tile) return;
+        const src = tile.getAttribute('data-cert-src');
+        if (!src) return;
+        certLightboxImg.src = src;
+        certLightbox.classList.add('open');
+        certLightbox.setAttribute('aria-hidden', 'false');
+      });
     });
 
     if (certLightboxClose) {

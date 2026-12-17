@@ -1559,6 +1559,14 @@ body.apple-theme {
   animation: certScrollLTR 70s linear infinite;
 }
 
+.cert-marquee-viewport-secondary {
+  margin-top: 1.25rem;
+}
+
+.cert-marquee-track-secondary {
+  animation: certScrollLTR 65s linear infinite;
+}
+
 .cert-marquee-viewport:hover .cert-marquee-track {
   animation-play-state: paused;
 }
