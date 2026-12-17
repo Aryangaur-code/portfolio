@@ -170,7 +170,7 @@
   initNeuralCanvas('hero-bg-canvas');
   initNeuralCanvas('footer-bg-canvas');
 
-  /* ── 2. STAT COUNTER ANIMATION (8.50 CGPA & 9.50 SGPA) ── */
+  /* ── 2. STAT COUNTER ANIMATION (8.50 CGPA & 8.55 SGPA) ── */
   function animateCounter(el, target, suffix, decimals) {
     const duration = 1200;
     const startTime = performance.now();
@@ -190,7 +190,7 @@
         if (!entry.isIntersecting) return;
         const text = el.textContent.trim();
         if (text === '8.50' || text === '8.94') animateCounter(el, 8.50, '', 2);
-        else if (text === '9.50') animateCounter(el, 9.50, '', 2);
+        else if (text === '8.55') animateCounter(el, 8.55, '', 2);
         else if (text === '93%') animateCounter(el, 93, '%', 0);
         else if (text === '79.2%') animateCounter(el, 79.2, '%', 1);
         else if (text === '7×' || text === '5×') animateCounter(el, 7, '×', 0);

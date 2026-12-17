@@ -20,5 +20,5 @@ Personal portfolio of **Aryan Gaur**, AI & Machine Learning Engineer and Publish
   - GOV-ASSIST AI (AMD Slingshot Finalist)
   - ARTH-NITI (Spatial Analytics)
   - EDU-RESQ (1st Place IETE Innovation)
-- **Academic Standing**: 8.50 CGPA & 9.50 SGPA at BIT Mesra.
+- **Academic Standing**: 8.50 CGPA & 8.55 SGPA at BIT Mesra.
 - **7 Testimonials**: Endorsements from faculty supervisors and corporate CTOs/CFOs/Directors.
