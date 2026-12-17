@@ -170,7 +170,7 @@
   initNeuralCanvas('hero-bg-canvas');
   initNeuralCanvas('footer-bg-canvas');
 
-  /* ── 2. STAT COUNTER ANIMATION (8.50 CGPA & 8.55 SGPA) ── */
+  /* ── 2. STAT COUNTER ANIMATION (8.55 CGPA & 9.50 SGPA) ── */
   function animateCounter(el, target, suffix, decimals) {
     const duration = 1200;
     const startTime = performance.now();
@@ -189,8 +189,8 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const text = el.textContent.trim();
-        if (text === '8.50' || text === '8.94') animateCounter(el, 8.50, '', 2);
-        else if (text === '8.55') animateCounter(el, 8.55, '', 2);
+        if (text === '8.55' || text === '8.50' || text === '8.94') animateCounter(el, 8.55, '', 2);
+        else if (text === '9.50') animateCounter(el, 9.50, '', 2);
         else if (text === '93%') animateCounter(el, 93, '%', 0);
         else if (text === '79.2%') animateCounter(el, 79.2, '%', 1);
         else if (text === '7×' || text === '5×') animateCounter(el, 7, '×', 0);
@@ -256,5 +256,43 @@
       }
     });
   });
+
+  /* ── 6. CERTIFICATE LIGHTBOX PREVIEW ── */
+  const certTrack = document.getElementById('certMarqueeTrack');
+  const certLightbox = document.getElementById('certLightbox');
+  const certLightboxImg = document.getElementById('certLightboxImg');
+  const certLightboxClose = document.getElementById('certLightboxClose');
+
+  function closeCertLightbox() {
+    if (!certLightbox) return;
+    certLightbox.classList.remove('open');
+    certLightbox.setAttribute('aria-hidden', 'true');
+  }
+
+  if (certTrack && certLightbox && certLightboxImg) {
+    certTrack.addEventListener('click', (e) => {
+      const tile = e.target.closest('.cert-tile');
+      if (!tile) return;
+      const src = tile.getAttribute('data-cert-src');
+      if (!src) return;
+      certLightboxImg.src = src;
+      certLightbox.classList.add('open');
+      certLightbox.setAttribute('aria-hidden', 'false');
+    });
+
+    if (certLightboxClose) {
+      certLightboxClose.addEventListener('click', closeCertLightbox);
+    }
+
+    certLightbox.addEventListener('click', (e) => {
+      if (e.target === certLightbox) closeCertLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && certLightbox.classList.contains('open')) {
+        closeCertLightbox();
+      }
+    });
+  }
 
 })();
